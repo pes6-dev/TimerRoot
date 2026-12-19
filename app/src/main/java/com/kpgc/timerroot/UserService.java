@@ -233,8 +233,8 @@ public class UserService extends IUserService.Stub {
         }
         String out = execRoot("setenforce 0 2>&1; \"" + apdPath
         + "\" late-load --module /data/local/tmp/android15-6.6_kernelpatch.ko --kmi android15-6.6 --package-name " + APATCH_PKG + " 2>&1");
+            return "APATCH_STARTED\n" + out.trim();
     }
-
     private String findApd() {
         if (new File("/data/adb/apd").canExecute()) {
             return "/data/adb/apd";
