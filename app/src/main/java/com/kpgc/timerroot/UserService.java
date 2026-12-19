@@ -26,7 +26,7 @@ public class UserService extends IUserService.Stub {
 
     private static final String BIN = "/data/local/tmp/timer";
     private static final String LOG = "/data/local/tmp/timer.log";
-    private static final String APATCH_PKG = "me.bmax.apatch";
+    private static final String APATCH_PKG = "me.yuki.aster";
     private static final int MAX_OUTPUT = 20000;
 
     private Process rootProcess;
