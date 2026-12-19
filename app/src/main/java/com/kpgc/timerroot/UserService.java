@@ -231,9 +231,8 @@ public class UserService extends IUserService.Stub {
         if (apdPath == null) {
             return "apd not found (install APatch manager)";
         }
-        String out = execRoot("setenforce 0 2>/dev/null; \"" + apdPath
-                + "\" late-load --package-name " + APATCH_PKG);
-        return "APATCH_STARTED\n" + out.trim();
+        String out = execRoot("setenforce 0 2>&1; \"" + apdPath
+        + "\" late-load --module /data/local/tmp/android15-6.6_kernelpatch.ko --kmi android15-6.6 --package-name " + APATCH_PKG + " 2>&1");
     }
 
     private String findApd() {
